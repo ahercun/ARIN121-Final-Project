@@ -1,0 +1,46 @@
+APP FLOW
+1. On load, show a single input form (not a chat). A short heading reads "Build your study plan" with one line underneath: "Enter your exam details and I'll build a day-by-day plan."
+2. The form has these fields, in this order:
+   - Course name: a small text input.
+   - Exam date: a date picker.
+   - Exam start time: a time picker.
+   - Study hours per day: a small number input (allow 0.5 steps, range 0.5 to 12).
+   - Exam topics: a text input labeled "Topic" with an "Add topic" button next to it. Pressing Enter in the text input also adds the topic.
+3. Each added topic appears as its own row below the topic input, showing:
+   - The topic name on the left.
+   - A confidence slider from 1 to 5 (step 1, default 3) in the middle, with the labels "1 = very weak" and "5 = very strong" at the ends of the slider and the current value shown in bold next to it.
+   - A small remove button (x) on the right.
+   Topics can be added, edited, and removed freely before submitting.
+4. A "Build my plan" button sits below the form. Validate when it is pressed and show a short inline error beside any problem field:
+   - Course name must not be empty.
+   - Exam date must be in the future (after today's date from the device).
+   - Exam time must be selected.
+   - Study hours per day must be between 0.5 and 12.
+   - At least one topic must be added.
+   Do not send anything to the model until the form is valid.
+5. When the form is valid, build one structured message from the form data, in exactly this format, and send it as the student's first message:
+
+   Course: [course name]
+   Exam date: [Weekday, Month D, YYYY]
+   Exam start time: [h:mm AM/PM]
+   Study hours per day: [number]
+   Topics (confidence 1-5):
+   - [topic 1]: [rating]
+   - [topic 2]: [rating]
+
+   Then switch from the form to the results view.
+6. Results view: a compact summary card at the top shows the entered details (course, exam date and time, hours per day), with an "Edit details" link that returns to the form with all values kept. Below it, show the model's reply, including the feasibility result and the plan table, rendered from Markdown (tables, bold, lists).
+7. Below the plan, show a small chat box labeled "Need to change something?" with a text input and Send button for follow-up messages such as "I missed Tuesday." Show three suggestion buttons above it: "I missed a day", "Change my hours per day", and "Change my exam date". Clicking one fills the box with starter text that the student can edit before sending. Follow-up messages and replies appear in a simple conversation below the plan, with the newest plan reply visible without extra scrolling.
+8. If the model asks a question (for example, which day was missed or how much of a day was completed), the student answers it in the same follow-up box.
+9. A "New plan" button in the header clears everything after a confirmation ("Start over? This will clear your current plan.") and returns to an empty form.
+
+LAYOUT AND DESIGN
+- Single centered column, max width about 720px, on a plain light background with plenty of white space.
+- Header: app name on the left, "New plan" button on the right, today's date in small muted text under the name.
+- The form is a clean card with generous spacing. Labels sit above each field. Fields have a light border, rounded corners, and a clear focus outline. Course name, date, time, and hours can sit in a two-column grid on desktop and stack on mobile.
+- Topic rows: light gray background, rounded corners, with a comfortable gap between rows. The slider uses the accent color.
+- Use one accent color (a calm blue or green) for the main button, sliders, and focus states.
+- Plan tables: full width, bold header row, light row borders, horizontal scrolling on small screens.
+- While waiting for a reply, show a small "Planning..." indicator and disable the buttons. If a request fails, show "Something went wrong. Please try again." with a Retry button that keeps the student's input.
+- Use a clean sans-serif font, at least 16px body text, good contrast, labelled inputs, and keyboard-accessible controls. It must work on desktop and mobile.
+- Do not add extra pages, login, or settings.
