@@ -1,0 +1,6 @@
+{
+  "name": "Study Planner",
+  "description": "Turn one upcoming exam into a realistic day-by-day study plan through guided chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
