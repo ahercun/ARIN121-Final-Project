@@ -1,0 +1,27 @@
+Build a clean, simple web app called "Study Planner" that helps college students turn one upcoming exam into a realistic day-by-day study plan. The app is a guided chat with a Gemini model. The interface supports the workflow; the model's behavior is governed entirely by the system instruction below.
+
+AI BEHAVIOR (most important)
+- Use the system instruction below, exactly as written, as the model's system instruction on every request. Do not shorten, rewrite, or add to it, and do not add other behavior rules in the app code.
+- Send the full conversation history with every request so the model remembers the inputs, the current plan, and earlier changes.
+- At the start of every request, also give the model the current date from the user's device, in the form "Today's date is [Weekday, Month D, YYYY]." Add this as a short line at the end of the system instruction, not as a chat message. The app supplies today's date, so the model does not need to ask for it.
+
+APP FLOW
+1. On load, show a short welcome message from the assistant: a one-sentence description, then the question "What course is your exam for?" This is the first message in the chat. It is written by the app and is not sent as an API request.
+2. The student types answers in a text box at the bottom and sends with a button or the Enter key. The model asks for one missing item at a time until it has everything.
+3. When the model returns a plan, display it as a readable table. Render the model's Markdown output properly, including tables, bold text, and lists.
+4. After a plan appears, show three small suggestion buttons above the text box: "I missed a day", "Change my hours per day", and "Change my exam date". Clicking one fills the text box with a starter message, such as "I missed a day.", which the student can edit before sending.
+5. A "New plan" button in the header clears the chat after a confirmation message ("Start over? This will clear your current plan.") and shows the welcome message again.
+
+LAYOUT AND DESIGN
+- Single centered column, max width about 720px, on a plain light background with plenty of white space.
+- Header: app name on the left, "New plan" button on the right, and today's date in small muted text under the name.
+- Chat area: assistant messages on the left in a light gray bubble, student messages on the right in a solid accent-color bubble. Use one accent color (a calm blue or green) throughout.
+- Plan tables: full width of the message, with a bold header row, light row borders, and horizontal scrolling on small screens. Display them with comfortable row height so dates and hours are easy to scan.
+- Text input: fixed at the bottom with a clear placeholder, "Type your answer...", and a Send button. Disable Send while a reply is loading or the box is empty.
+- While waiting for a reply, show a small "Planning..." typing indicator.
+- If a request fails, show a friendly error message in the chat ("Something went wrong. Please try again.") with a Retry button. Do not lose the student's message.
+- Use a clean sans-serif font, readable text size (at least 16px), good contrast, and keyboard-accessible buttons. It must work on both desktop and mobile.
+- Do not add extra features, pages, login, or settings. Keep it to the chat, the suggestion buttons, and the New plan button.
+
+SYSTEM INSTRUCTION 
+[PASTE YOUR FINAL SYSTEM PROMPT HERE]
