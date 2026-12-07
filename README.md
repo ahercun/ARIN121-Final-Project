@@ -20,9 +20,9 @@ Published app: https://study-planner-236787083540.us-east1.run.app
 
 | Path | Description |
 |---|---|
-| `prompts/system-prompt-v0.txt` | Initial system prompt |
-| `prompts/system-prompt-v1.txt` to `v4.txt` | Versions saved after each Playground development cycle |
-| `prompts/build-prompt.txt` | Main prompt used in Build mode |
+| `system-prompt-v0.txt` | Initial system prompt |
+| `system-prompt-v1.txt` to `v4.txt` | Versions saved after each Playground development cycle |
+| `build-prompt.txt` | Main prompt used in Build mode |
 | `app/` | Application code exported from Build |
 
 The final system prompt is `prompts/system-prompt.txt`. The app uses it unchanged.
