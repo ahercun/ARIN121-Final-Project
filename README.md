@@ -14,7 +14,7 @@ College students enter their course, exam date, exam start time, study hours per
 
 ## Links
 
-Published app: https://study-planner-236787083540.us-east1.run.app 
+Published app: https://study-planner-7270.ai.studio 
 
 ## Repository contents
 
